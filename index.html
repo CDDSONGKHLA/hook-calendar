@@ -281,6 +281,7 @@ a.kv.lnk b{color:var(--lake)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
   <symbol id="i-meet" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5h12l2 5v4.5"/><path d="M3 16.5h18v2.5H3zM4 12h16"/><circle cx="7.5" cy="14.3" r=".6"/><circle cx="16.5" cy="14.3" r=".6"/></symbol>
@@ -680,6 +681,7 @@ function openDetail(id) {
       ${kv('other', 'รายละเอียด', e.detail ? `<span style="white-space:pre-wrap">${esc(e.detail)}</span>` : '')}
       ${kv('check', 'ผลการดำเนินงาน', e.result ? `<span style="white-space:pre-wrap">${esc(e.result)}</span>` : '')}
       <div id="dfiles"></div>
+      ${/^https:\/\/www\.google\.com\/calendar\//.test(e.gcalUrl || '') ? `<a class="flink" href="${esc(e.gcalUrl)}" target="_blank" rel="noopener">${ic('cal')} เปิดใน Google Calendar</a>` : ''}
       <div class="acts">
         ${e.canEdit && open ? `<button class="btn lake wide" type="button" data-act="edit" data-id="${esc(e.id)}">${ic('edit')}แก้ไข</button>` : ''}
         ${e.canUpload && open ? `<button class="btn ghost wide" type="button" data-act="done" data-id="${esc(e.id)}">${ic('check')}บันทึกผล</button>` : ''}
@@ -917,6 +919,7 @@ function openMore() {
       <div class="kv">${ic('room')}<div><b>ห้องประชุมและรถ · ${fmtShort(pD(S.sel))}</b><div id="resday"><small>กำลังโหลด…</small></div></div></div>
       ${me.canStats ? `<a class="kv lnk" href="${esc(old('stats'))}" target="_blank" rel="noopener">${ic('spark')}<div><b>สถิติงาน</b><small>สำหรับผู้บริหารและหัวหน้ากลุ่มงาน (หน้าเดิม)</small></div></a>` : ''}
       ${me.isAdmin ? `<a class="kv lnk" href="${esc(old('admin'))}" target="_blank" rel="noopener">${ic('users')}<div><b>จัดการเจ้าหน้าที่ · สิทธิ์แก้ไขปฏิทิน · ห้อง/รถ</b><small>ผู้ดูแลระบบเท่านั้น (หน้าเดิม)</small></div></a>` : ''}
+      ${/^[\w.+-]+@[\w.-]+$/.test(INIT.calendarId || '') ? `<a class="kv lnk" href="https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(INIT.calendarId)}" target="_blank" rel="noopener">${ic('bell')}<div><b>รับแจ้งเตือนในแอป Google Calendar</b><small>เพิ่มปฏิทินสำนักงานลงแอปของคุณ — เห็นงานนัดหมาย กำหนดส่ง CDD Focus และงานประจำ (ใช้อีเมลที่ลงไว้ในระบบ · ตั้งเวลาเตือนได้ในแอป)</small></div></a>` : ''}
       <div class="kv">${ic('lock')}<div><b>สิทธิ์ของคุณ: ${me.canAdd ? 'แก้ไขได้' : 'ดูอย่างเดียว'}</b><small>${me.district
         ? 'พช.อำเภอดูปฏิทินได้ทุกงาน แต่เพิ่มหรือแก้ไขไม่ได้'
         : me.canAdd ? 'เพิ่มงาน · แก้ไขงานที่คุณบันทึกหรือรับผิดชอบ' + (me.isExec ? ' · ผู้บริหารแก้ไขได้ทุกงาน' : '')
